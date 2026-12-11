@@ -1,0 +1,20 @@
+# Gota-Cero · Reglas de seguridad para Apache (XAMPP y Render)
+Options -Indexes
+DirectoryIndex index.php
+
+# Archivos que nunca deben descargarse desde el navegador
+<FilesMatch "(^\.|\.(sql|md|yml|yaml|sh|ini|log|bak|dist|example|lock)$|^(Dockerfile|composer\.(json|lock))$)">
+  Require all denied
+</FilesMatch>
+
+# Carpetas internas: el script SQL, la configuración, las plantillas PHP y los archivos de Docker
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(database|config|includes|docker|docs|tests|respaldos)(/|$) - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

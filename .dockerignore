@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+docs
+tests
+respaldos/*.sql
+uploads/fugas/*
+!uploads/fugas/.gitkeep
+render.yaml
+*.pdf

@@ -1,0 +1,713 @@
+{
+  "nombre": "Pruebas funcionales",
+  "meta": {
+    "base": "http://127.0.0.1:8089"
+  },
+  "inicio": "2026-12-11T17:49:32.314Z",
+  "fin": "2026-12-11T17:49:40.887Z",
+  "total": 70,
+  "pasan": 68,
+  "fallan": 2,
+  "casos": [
+    {
+      "id": "F-01",
+      "modulo": "Instalación",
+      "nombre": "Chequeo de salud (/health.php) responde y crea la base si falta",
+      "esperado": "HTTP 200 con {\"ok\":true}",
+      "obtenido": "HTTP 404 <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><he",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 37
+    },
+    {
+      "id": "F-02",
+      "modulo": "Autenticación",
+      "nombre": "Sin sesión, el cuadro de mando redirige al inicio de sesión",
+      "esperado": "Redirección 302 a login.php",
+      "obtenido": "HTTP 302 → login.php",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 18
+    },
+    {
+      "id": "F-03",
+      "modulo": "Autenticación",
+      "nombre": "Inicio de sesión correcto como Administrador",
+      "esperado": "Entra al cuadro de mando y muestra el rol \"Administrador\"",
+      "obtenido": "Cuadro de mando con rol Administrador",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 138
+    },
+    {
+      "id": "F-04",
+      "modulo": "Autenticación",
+      "nombre": "Inicio de sesión correcto como Docente",
+      "esperado": "Entra al cuadro de mando y muestra el rol \"Docente\"",
+      "obtenido": "Cuadro de mando con rol Docente",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 172
+    },
+    {
+      "id": "F-05",
+      "modulo": "Autenticación",
+      "nombre": "Inicio de sesión correcto como Alumno",
+      "esperado": "Entra al cuadro de mando y muestra el rol \"Alumno\"",
+      "obtenido": "Cuadro de mando con rol Alumno",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 168
+    },
+    {
+      "id": "F-06",
+      "modulo": "Autenticación",
+      "nombre": "Contraseña incorrecta",
+      "esperado": "Permanece en login con \"Correo o contraseña incorrectos\"",
+      "obtenido": "Mensaje de error mostrado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 80
+    },
+    {
+      "id": "F-07",
+      "modulo": "Autenticación",
+      "nombre": "Formulario de login sin token CSRF",
+      "esperado": "Rechazado con \"La sesión expiró\"",
+      "obtenido": "Rechazado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 55
+    },
+    {
+      "id": "F-08",
+      "modulo": "Autenticación",
+      "nombre": "Cerrar sesión invalida la sesión",
+      "esperado": "Redirige a login con aviso y luego index.php vuelve a pedir login",
+      "obtenido": "Aviso: true, index después: HTTP 302",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 213
+    },
+    {
+      "id": "F-09",
+      "modulo": "Roles",
+      "nombre": "Menú del alumno",
+      "esperado": "Solo Cuadro de mando, Reportar fugas y Recomendaciones",
+      "obtenido": "Cuadro de mando, Reportar fugas, Recomendaciones",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 185
+    },
+    {
+      "id": "F-10",
+      "modulo": "Roles",
+      "nombre": "Menú del docente",
+      "esperado": "Incluye Registrar consumo, no incluye Administración",
+      "obtenido": "Cuadro de mando, Registrar consumo, Reportar fugas, Recomendaciones",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 156
+    },
+    {
+      "id": "F-11",
+      "modulo": "Roles",
+      "nombre": "alumno abre registrar_consumo.php escribiendo la URL",
+      "esperado": "Bloqueado en el servidor: vuelve al cuadro de mando con aviso \"no tiene acceso\"",
+      "obtenido": "Redirigido con aviso",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 201
+    },
+    {
+      "id": "F-12",
+      "modulo": "Roles",
+      "nombre": "alumno abre administracion.php escribiendo la URL",
+      "esperado": "Bloqueado en el servidor: vuelve al cuadro de mando con aviso \"no tiene acceso\"",
+      "obtenido": "Redirigido con aviso",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 229
+    },
+    {
+      "id": "F-13",
+      "modulo": "Roles",
+      "nombre": "docente abre administracion.php escribiendo la URL",
+      "esperado": "Bloqueado en el servidor: vuelve al cuadro de mando con aviso \"no tiene acceso\"",
+      "obtenido": "Redirigido con aviso",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 172
+    },
+    {
+      "id": "F-14",
+      "modulo": "Roles",
+      "nombre": "docente abre respaldo.php escribiendo la URL",
+      "esperado": "Bloqueado en el servidor: vuelve al cuadro de mando con aviso \"no tiene acceso\"",
+      "obtenido": "Redirigido con aviso",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 184
+    },
+    {
+      "id": "F-15",
+      "modulo": "Cuadro de mando",
+      "nombre": "Muestra las 2 cisternas con su capacidad",
+      "esperado": "Cisterna 1 = 6,500 L y Cisterna 2 = 4,500 L",
+      "obtenido": "C1 6500 L, C2 4500 L",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 164
+    },
+    {
+      "id": "F-16",
+      "modulo": "Cuadro de mando",
+      "nombre": "Consumo por persona usa la población registrada",
+      "esperado": "1,320 personas (1,200 + 70 + 50)",
+      "obtenido": "1,320 personas en el plantel",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 172
+    },
+    {
+      "id": "F-17",
+      "modulo": "Cuadro de mando",
+      "nombre": "Gráficas y tablas de datos presentes",
+      "esperado": "Canvas de 14 días y mensual, datos JSON para Chart.js",
+      "obtenido": "Elementos de gráficas encontrados",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 171
+    },
+    {
+      "id": "F-18",
+      "modulo": "Consumo",
+      "nombre": "Registrar consumo de hoy (inicial 3,230 → final 2,830)",
+      "esperado": "Consumo calculado 400 L y el nivel de Cisterna 1 pasa a 2,830 L",
+      "obtenido": "Consumo registrado: 400 L en Cisterna 1. El nivel pasó de 3,230 L a 2,830 L. · nivel 2830",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 151
+    },
+    {
+      "id": "F-19",
+      "modulo": "Consumo",
+      "nombre": "Lectura final mayor que la inicial",
+      "esperado": "Rechazado: \"La lectura final no puede ser mayor que la inicial\"",
+      "obtenido": "La lectura final no puede ser mayor que la inicial (si se llenó la cisterna, registra primero el llenado desde la toma). · nivel sin cambio: true",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 107
+    },
+    {
+      "id": "F-20",
+      "modulo": "Consumo",
+      "nombre": "Lectura mayor que la capacidad (7,000 L en cisterna de 6,500)",
+      "esperado": "Rechazado: \"debe estar entre 0 y 6,500 L\"",
+      "obtenido": "La lectura inicial debe estar entre 0 y 6,500 L. · nivel sin cambio: true",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 109
+    },
+    {
+      "id": "F-21",
+      "modulo": "Consumo",
+      "nombre": "Fecha futura",
+      "esperado": "Rechazado: \"La fecha no puede ser futura\"",
+      "obtenido": "La fecha no puede ser futura. · nivel sin cambio: true",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 110
+    },
+    {
+      "id": "F-22",
+      "modulo": "Consumo",
+      "nombre": "Fecha con formato inválido",
+      "esperado": "Rechazado: \"La fecha no es válida\"",
+      "obtenido": "La fecha no es válida. · nivel sin cambio: true",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 151
+    },
+    {
+      "id": "F-23",
+      "modulo": "Consumo",
+      "nombre": "Lecturas con texto en lugar de número",
+      "esperado": "Rechazado: lecturas fuera de rango",
+      "obtenido": "La lectura inicial debe estar entre 0 y 6,500 L. | La lectura final debe estar entre 0 y 6,500 L. · nivel sin cambio: true",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 92
+    },
+    {
+      "id": "F-24",
+      "modulo": "Consumo",
+      "nombre": "Consumo con fecha pasada",
+      "esperado": "Se guarda en el historial pero el nivel actual no cambia",
+      "obtenido": "Consumo registrado: 100 L en Cisterna 1. Como la fecha no es hoy, solo se guardó en el historial (el nivel actual no cambia).",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 151
+    },
+    {
+      "id": "F-25",
+      "modulo": "Llenados",
+      "nombre": "Llenado de 500 L desde Toma 1 a Cisterna 1",
+      "esperado": "Nivel +500 L y costo $14.25 (500 L × $28.50/m³)",
+      "obtenido": "2830 → 3330 L · costo $14.25 en historial: true",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 178
+    },
+    {
+      "id": "F-26",
+      "modulo": "Llenados",
+      "nombre": "Llenado que desborda la cisterna",
+      "esperado": "Rechazado: \"Solo caben N L más\"",
+      "obtenido": "Solo caben 2,200 L más en Cisterna 2.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 86
+    },
+    {
+      "id": "F-27",
+      "modulo": "Lectura de nivel",
+      "nombre": "Lectura de nivel medida (Cisterna 2 = 2,000 L)",
+      "esperado": "El nivel actual se reemplaza por 2,000 L",
+      "obtenido": "Lectura de nivel registrada en Cisterna 2: 2,000 L (antes 2,300 L).",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 117
+    },
+    {
+      "id": "F-28",
+      "modulo": "Lectura de nivel",
+      "nombre": "Lectura de nivel mayor a la capacidad",
+      "esperado": "Rechazado: \"debe estar entre 0 y 4,500 L\"",
+      "obtenido": "El nivel medido debe estar entre 0 y 4,500 L (capacidad de Cisterna 2).",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 59
+    },
+    {
+      "id": "F-29",
+      "modulo": "Consumo",
+      "nombre": "Historial de movimientos de nivel",
+      "esperado": "La pestaña Movimientos muestra antes, cambio y después",
+      "obtenido": "Tabla con movimientos de consumo, llenado y lectura",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 48
+    },
+    {
+      "id": "F-30",
+      "modulo": "Transferencias",
+      "nombre": "Transferir 500 L de Cisterna 1 a Cisterna 2",
+      "esperado": "C1 4,000→3,500 L, C2 2,000→2,500 L; el total no cambia",
+      "obtenido": "HTTP 200 · Se transfirieron 500 L de Cisterna 1 a Cisterna 2. · C1 3500 L, C2 2500 L",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 64
+    },
+    {
+      "id": "F-31",
+      "modulo": "Transferencias",
+      "nombre": "Transferir más litros de los que tiene el origen",
+      "esperado": "HTTP 422 \"solo tiene … L\"",
+      "obtenido": "HTTP 422 · Cisterna 1 solo tiene 3,500 L.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 141
+    },
+    {
+      "id": "F-32",
+      "modulo": "Transferencias",
+      "nombre": "Transferir más de lo que cabe en el destino",
+      "esperado": "HTTP 422 \"solo caben … L más\"",
+      "obtenido": "HTTP 422 · En Cisterna 2 solo caben 2,000 L más.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 160
+    },
+    {
+      "id": "F-33",
+      "modulo": "Transferencias",
+      "nombre": "Origen y destino iguales",
+      "esperado": "HTTP 422 \"deben ser distintas\"",
+      "obtenido": "HTTP 422 · La cisterna de origen y la de destino deben ser distintas.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 120
+    },
+    {
+      "id": "F-34",
+      "modulo": "Transferencias",
+      "nombre": "Cantidad negativa",
+      "esperado": "HTTP 422 \"mayor a 0\"",
+      "obtenido": "HTTP 422 · Escribe una cantidad de litros mayor a 0.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 111
+    },
+    {
+      "id": "F-35",
+      "modulo": "Transferencias",
+      "nombre": "Cisterna inexistente",
+      "esperado": "HTTP 422 \"Cisterna no válida\"",
+      "obtenido": "HTTP 422 · Cisterna no válida.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 105
+    },
+    {
+      "id": "F-36",
+      "modulo": "Transferencias",
+      "nombre": "Alumno intenta transferir",
+      "esperado": "HTTP 403, sin cambios",
+      "obtenido": "HTTP 403 · Solo administradores y docentes pueden transferir agua.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 127
+    },
+    {
+      "id": "F-37",
+      "modulo": "Transferencias",
+      "nombre": "Transferencia sin sesión",
+      "esperado": "HTTP 401",
+      "obtenido": "HTTP 401",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 31
+    },
+    {
+      "id": "F-38",
+      "modulo": "Transferencias",
+      "nombre": "Transferencia con método GET",
+      "esperado": "HTTP 405",
+      "obtenido": "HTTP 405",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 9
+    },
+    {
+      "id": "F-39",
+      "modulo": "Fugas",
+      "nombre": "Alumno reporta fuga con fotografía PNG y prioridad Urgente",
+      "esperado": "Confirmación \"¡Reporte enviado!\" con folio GC-XXXX y la foto guardada",
+      "obtenido": "Folio GC-0007 · foto HTTP 200 image/png",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 79
+    },
+    {
+      "id": "F-40",
+      "modulo": "Fugas",
+      "nombre": "Reporte con campos vacíos",
+      "esperado": "Rechazado con los 3 mensajes de validación",
+      "obtenido": "Indica la ubicación de la fuga. | Selecciona el tipo de fuga. | Describe brevemente la fuga.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 55
+    },
+    {
+      "id": "F-41",
+      "modulo": "Fugas",
+      "nombre": "Fotografía que no es imagen (texto renombrado a .jpg)",
+      "esperado": "Rechazado: \"debe ser JPG, PNG, WEBP o GIF\"",
+      "obtenido": "La fotografía debe ser JPG, PNG, WEBP o GIF.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 63
+    },
+    {
+      "id": "F-42",
+      "modulo": "Fugas",
+      "nombre": "Filtro \"Mis reportes\"",
+      "esperado": "Solo aparecen reportes del alumno, incluido el nuevo folio",
+      "obtenido": "7 reportes, autores: Alumno Demo",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 28
+    },
+    {
+      "id": "F-43",
+      "modulo": "Fugas",
+      "nombre": "Buscar por folio desde la barra superior",
+      "esperado": "La lista muestra el folio buscado",
+      "obtenido": "GC-0007",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 32
+    },
+    {
+      "id": "F-44",
+      "modulo": "Fugas",
+      "nombre": "La fuga urgente genera alerta en la campana",
+      "esperado": "Alerta \"Fuga urgente · GC-XXXX\"",
+      "obtenido": "Alerta presente",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 38
+    },
+    {
+      "id": "F-45",
+      "modulo": "Fugas",
+      "nombre": "Alumno intenta cambiar el estado de una fuga",
+      "esperado": "Rechazado: \"Tu rol no puede cambiar el estado\"",
+      "obtenido": "Tu rol no puede cambiar el estado de una fuga.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 41
+    },
+    {
+      "id": "F-46",
+      "modulo": "Fugas",
+      "nombre": "Docente marca la fuga como Atendida",
+      "esperado": "Estado \"Atendida\", con fecha de atención; sale de las alertas",
+      "obtenido": "La fuga GC-0007 ahora está Atendida.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 117
+    },
+    {
+      "id": "F-47",
+      "modulo": "Recomendaciones",
+      "nombre": "Filtro \"Solo para alumno\"",
+      "esperado": "Solo recomendaciones dirigidas a todos o a alumnos",
+      "obtenido": "5 tarjetas: todos, alumno",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 19
+    },
+    {
+      "id": "F-48",
+      "modulo": "Recomendaciones",
+      "nombre": "Recomendaciones automáticas según los datos de hoy",
+      "esperado": "Sección \"Según los datos de hoy\" con al menos un aviso",
+      "obtenido": "3 avisos automáticos",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 15
+    },
+    {
+      "id": "F-49",
+      "modulo": "Recomendaciones",
+      "nombre": "Docente publica una recomendación",
+      "esperado": "Aparece en el catálogo",
+      "obtenido": "Recomendación publicada: Usa cubeta para trapear mxja690a.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 63
+    },
+    {
+      "id": "F-50",
+      "modulo": "Recomendaciones",
+      "nombre": "Recomendación con título muy corto",
+      "esperado": "Rechazado: \"mínimo 5 letras\"",
+      "obtenido": "Escribe un título (mínimo 5 letras). | Describe la recomendación (mínimo 10 letras).",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 68
+    },
+    {
+      "id": "F-51",
+      "modulo": "Recomendaciones",
+      "nombre": "Alumno intenta publicar una recomendación",
+      "esperado": "Ignorado: no se crea",
+      "obtenido": "No se publicó",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 92
+    },
+    {
+      "id": "F-52",
+      "modulo": "Recomendaciones",
+      "nombre": "Administrador oculta una recomendación",
+      "esperado": "Desaparece del catálogo",
+      "obtenido": "id 13 · La recomendación se ocultó.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 120
+    },
+    {
+      "id": "F-53",
+      "modulo": "Administración",
+      "nombre": "Crear usuario docente",
+      "esperado": "Usuario creado; su contraseña aparece cifrada ($2y$…)",
+      "obtenido": "Usuario Docente de Pruebas QA creado como Docente. Su contraseña se guardó cifrada. · hash $2y$10$BQ3dkETYzf8aCcC…",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 169
+    },
+    {
+      "id": "F-54",
+      "modulo": "Administración",
+      "nombre": "Correo duplicado",
+      "esperado": "Rechazado: \"Ya existe un usuario con ese correo\"",
+      "obtenido": "Ya existe un usuario con ese correo.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 64
+    },
+    {
+      "id": "F-55",
+      "modulo": "Administración",
+      "nombre": "Contraseña débil y confirmación distinta",
+      "esperado": "Rechazado con ambos mensajes",
+      "obtenido": "La contraseña debe tener al menos 8 caracteres, con letras y números. | Las contraseñas no coinciden.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 28
+    },
+    {
+      "id": "F-56",
+      "modulo": "Administración",
+      "nombre": "El usuario nuevo puede iniciar sesión",
+      "esperado": "Entra como Docente",
+      "obtenido": "http://127.0.0.1:8089/index.php",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 145
+    },
+    {
+      "id": "F-57",
+      "modulo": "Administración",
+      "nombre": "Cambiar rol a alumno y desactivar",
+      "esperado": "Usuario inactivo ya no puede entrar",
+      "obtenido": "Usuario actualizado. · login: rechazado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 162
+    },
+    {
+      "id": "F-58",
+      "modulo": "Administración",
+      "nombre": "Restablecer contraseña y reactivar",
+      "esperado": "Entra con la nueva contraseña",
+      "obtenido": "http://127.0.0.1:8089/index.php",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 312
+    },
+    {
+      "id": "F-59",
+      "modulo": "Administración",
+      "nombre": "El administrador intenta desactivarse a sí mismo",
+      "esperado": "Rechazado: \"No puedes quitarte el rol de administrador\"",
+      "obtenido": "No puedes quitarte el rol de administrador ni desactivar tu propia cuenta.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 53
+    },
+    {
+      "id": "F-60",
+      "modulo": "Administración",
+      "nombre": "Cambiar capacidad de Cisterna 1 a 7,000 L y regresarla a 6,500 L",
+      "esperado": "Capacidad actualizada en el cuadro de mando",
+      "obtenido": "Cisterna 1 actualizada: capacidad de 7,000 L.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 173
+    },
+    {
+      "id": "F-61",
+      "modulo": "Administración",
+      "nombre": "Capacidad menor que el agua que contiene",
+      "esperado": "Rechazado: \"la capacidad no puede ser menor\"",
+      "obtenido": "Cisterna 1 tiene 3,500 L; la capacidad no puede ser menor.",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 43
+    },
+    {
+      "id": "F-62",
+      "modulo": "Administración",
+      "nombre": "Cambiar docentes de 70 a 75",
+      "esperado": "El cuadro de mando muestra 1,325 personas",
+      "obtenido": "1,325 personas en el plantel",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 160
+    },
+    {
+      "id": "F-63",
+      "modulo": "Administración",
+      "nombre": "Umbral de alerta fuera de rango (95 %)",
+      "esperado": "Rechazado: \"entre 1 y 90\"",
+      "obtenido": "Valor no válido para « (entre 1 y 90).",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 37
+    },
+    {
+      "id": "F-64",
+      "modulo": "Administración",
+      "nombre": "Crear y descargar respaldo de la base",
+      "esperado": "Descarga un .sql con CREATE TABLE e INSERT",
+      "obtenido": "attachment; filename=\"gota_cero_20261211_114940.sql\" · 66 KB",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 49
+    },
+    {
+      "id": "F-65",
+      "modulo": "Administración",
+      "nombre": "Descargar respaldo con nombre manipulado (../config/db.php)",
+      "esperado": "Rechazado: \"Ese respaldo no existe\"",
+      "obtenido": "Rechazado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 41
+    },
+    {
+      "id": "F-66",
+      "modulo": "Administración",
+      "nombre": "Bitácora registra las acciones",
+      "esperado": "Aparecen \"crear usuario\", \"respaldo\", \"parametros\"",
+      "obtenido": "respaldo, parametros, parametros, editar cisterna, editar cisterna, login",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 6
+    },
+    {
+      "id": "F-67",
+      "modulo": "Cambio de cuenta",
+      "nombre": "Cambiar de administrador a docente con su contraseña",
+      "esperado": "JSON ok:true y el cuadro de mando muestra Docente",
+      "obtenido": "{\"ok\":true,\"nombre\":\"Docente Demo\",\"rol\":\"Docente\"}",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 236
+    },
+    {
+      "id": "F-68",
+      "modulo": "Cambio de cuenta",
+      "nombre": "Cambio de cuenta con contraseña incorrecta",
+      "esperado": "HTTP 401, se queda en la cuenta actual",
+      "obtenido": "HTTP 401 {\"ok\":false,\"mensaje\":\"Correo o contraseña incorrectos.\"}",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 271
+    },
+    {
+      "id": "F-69",
+      "modulo": "Alertas",
+      "nombre": "Cisterna 2 baja a 300 L (7 %)",
+      "esperado": "Alerta \"Cisterna 2 con nivel bajo\"",
+      "obtenido": "Alerta presente",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 173
+    },
+    {
+      "id": "F-70",
+      "modulo": "Diseño adaptable",
+      "nombre": "Las páginas incluyen viewport y menú inferior para celular",
+      "esperado": "meta viewport y nav-movil presentes",
+      "obtenido": "viewport + nav-movil",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 31
+    }
+  ]
+}

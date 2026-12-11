@@ -1,0 +1,1994 @@
+{
+  "nombre": "Pruebas de estrés",
+  "base": "http://127.0.0.1:8088",
+  "factor": 1,
+  "fecha": "2026-12-11T18:01:55.647Z",
+  "equipo": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 225H",
+    "nucleos": 14,
+    "ram_gb": 15.4,
+    "so": "Windows_NT 10.0.26300",
+    "node": "v22.23.3"
+  },
+  "resultados": [
+    {
+      "nombre": "E-01 Carga · login.php (GET)",
+      "concurrencia": 10,
+      "duracion_s": 15,
+      "peticiones": 31804,
+      "rps": 2119.1,
+      "prom_ms": 4.7,
+      "p50_ms": 4.5,
+      "p90_ms": 5.7,
+      "p95_ms": 6.2,
+      "p99_ms": 7.8,
+      "max_ms": 178.2,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 31804
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 1954,
+          "prom_ms": 5.1,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 2066,
+          "prom_ms": 4.9,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 2107,
+          "prom_ms": 4.7,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 2100,
+          "prom_ms": 4.8,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 2105,
+          "prom_ms": 4.8,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 2094,
+          "prom_ms": 4.7,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 2137,
+          "prom_ms": 4.7,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 2142,
+          "prom_ms": 4.7,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 2170,
+          "prom_ms": 4.6,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 2175,
+          "prom_ms": 4.6,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 2199,
+          "prom_ms": 4.6,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 2184,
+          "prom_ms": 4.6,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 2180,
+          "prom_ms": 4.6,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 2153,
+          "prom_ms": 4.6,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 2038,
+          "prom_ms": 4.9,
+          "err": 0
+        }
+      ],
+      "grupo": "E-01"
+    },
+    {
+      "nombre": "E-01 Carga · login.php (GET)",
+      "concurrencia": 50,
+      "duracion_s": 15,
+      "peticiones": 33799,
+      "rps": 2251.6,
+      "prom_ms": 22.2,
+      "p50_ms": 22,
+      "p90_ms": 29.1,
+      "p95_ms": 31.7,
+      "p99_ms": 38.8,
+      "max_ms": 524.4,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 33799
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 2103,
+          "prom_ms": 24.1,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 2228,
+          "prom_ms": 22.2,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 2203,
+          "prom_ms": 22.9,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 2349,
+          "prom_ms": 21.4,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 2231,
+          "prom_ms": 22.3,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 2295,
+          "prom_ms": 21.8,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 2256,
+          "prom_ms": 22.1,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 2201,
+          "prom_ms": 22.8,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 2238,
+          "prom_ms": 22.5,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 2328,
+          "prom_ms": 21.4,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 2279,
+          "prom_ms": 21.9,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 2278,
+          "prom_ms": 22.1,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 2297,
+          "prom_ms": 21.7,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 2280,
+          "prom_ms": 21.9,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 2233,
+          "prom_ms": 22.3,
+          "err": 0
+        }
+      ],
+      "grupo": "E-01"
+    },
+    {
+      "nombre": "E-01 Carga · login.php (GET)",
+      "concurrencia": 100,
+      "duracion_s": 15,
+      "peticiones": 32807,
+      "rps": 2180.8,
+      "prom_ms": 45.8,
+      "p50_ms": 45.3,
+      "p90_ms": 60.8,
+      "p95_ms": 67,
+      "p99_ms": 81,
+      "max_ms": 599.6,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 32807
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 2066,
+          "prom_ms": 49.1,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 2123,
+          "prom_ms": 47.5,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 2185,
+          "prom_ms": 45.2,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 2292,
+          "prom_ms": 44.1,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 2164,
+          "prom_ms": 46.2,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 2160,
+          "prom_ms": 46.4,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 2265,
+          "prom_ms": 44.6,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 2186,
+          "prom_ms": 45.7,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 2233,
+          "prom_ms": 44.2,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 2208,
+          "prom_ms": 45.6,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 2178,
+          "prom_ms": 45.4,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 2226,
+          "prom_ms": 44.6,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 2270,
+          "prom_ms": 44.4,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 2076,
+          "prom_ms": 48.6,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 2175,
+          "prom_ms": 46.1,
+          "err": 0
+        }
+      ],
+      "grupo": "E-01"
+    },
+    {
+      "nombre": "E-02 Carga · index.php (cuadro de mando)",
+      "concurrencia": 10,
+      "duracion_s": 15,
+      "peticiones": 10726,
+      "rps": 714.6,
+      "prom_ms": 14,
+      "p50_ms": 13.7,
+      "p90_ms": 15.6,
+      "p95_ms": 16.5,
+      "p99_ms": 18.4,
+      "max_ms": 122.6,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 10726
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 707,
+          "prom_ms": 14.2,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 737,
+          "prom_ms": 13.6,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 725,
+          "prom_ms": 13.8,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 739,
+          "prom_ms": 13.6,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 698,
+          "prom_ms": 14.2,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 718,
+          "prom_ms": 14,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 716,
+          "prom_ms": 13.9,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 710,
+          "prom_ms": 14.2,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 719,
+          "prom_ms": 14,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 716,
+          "prom_ms": 13.8,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 711,
+          "prom_ms": 14.2,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 719,
+          "prom_ms": 13.9,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 700,
+          "prom_ms": 14.2,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 717,
+          "prom_ms": 14,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 694,
+          "prom_ms": 14.3,
+          "err": 0
+        }
+      ],
+      "grupo": "E-02"
+    },
+    {
+      "nombre": "E-02 Carga · index.php (cuadro de mando)",
+      "concurrencia": 25,
+      "duracion_s": 15,
+      "peticiones": 12624,
+      "rps": 840.4,
+      "prom_ms": 29.7,
+      "p50_ms": 27.9,
+      "p90_ms": 38,
+      "p95_ms": 43.7,
+      "p99_ms": 62.4,
+      "max_ms": 397.1,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 12624
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 834,
+          "prom_ms": 30.3,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 833,
+          "prom_ms": 30,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 842,
+          "prom_ms": 29.7,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 857,
+          "prom_ms": 29.2,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 859,
+          "prom_ms": 29.1,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 845,
+          "prom_ms": 29.6,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 846,
+          "prom_ms": 29.6,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 832,
+          "prom_ms": 29.9,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 842,
+          "prom_ms": 29.8,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 844,
+          "prom_ms": 29.7,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 835,
+          "prom_ms": 30,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 841,
+          "prom_ms": 29.6,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 837,
+          "prom_ms": 29.9,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 841,
+          "prom_ms": 29.7,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 836,
+          "prom_ms": 29.8,
+          "err": 0
+        }
+      ],
+      "grupo": "E-02"
+    },
+    {
+      "nombre": "E-02 Carga · index.php (cuadro de mando)",
+      "concurrencia": 50,
+      "duracion_s": 15,
+      "peticiones": 12370,
+      "rps": 822.8,
+      "prom_ms": 60.7,
+      "p50_ms": 57.9,
+      "p90_ms": 72.1,
+      "p95_ms": 81,
+      "p99_ms": 126.1,
+      "max_ms": 520.7,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 12370
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 838,
+          "prom_ms": 61.6,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 831,
+          "prom_ms": 60.3,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 820,
+          "prom_ms": 60.8,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 831,
+          "prom_ms": 59.9,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 831,
+          "prom_ms": 61.1,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 829,
+          "prom_ms": 59.8,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 834,
+          "prom_ms": 59.4,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 841,
+          "prom_ms": 59.7,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 820,
+          "prom_ms": 60.8,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 818,
+          "prom_ms": 61.2,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 825,
+          "prom_ms": 61,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 826,
+          "prom_ms": 60.6,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 808,
+          "prom_ms": 61.7,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 812,
+          "prom_ms": 61.3,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 806,
+          "prom_ms": 61.3,
+          "err": 0
+        }
+      ],
+      "grupo": "E-02"
+    },
+    {
+      "nombre": "E-03 Carga · reportar_fuga.php",
+      "concurrencia": 25,
+      "duracion_s": 15,
+      "peticiones": 19545,
+      "rps": 1301.5,
+      "prom_ms": 19.2,
+      "p50_ms": 16.2,
+      "p90_ms": 25.1,
+      "p95_ms": 32.7,
+      "p99_ms": 84.8,
+      "max_ms": 434.5,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 19545
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 1317,
+          "prom_ms": 19.2,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 1318,
+          "prom_ms": 19.1,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 1306,
+          "prom_ms": 19.2,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 1298,
+          "prom_ms": 19.1,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 1314,
+          "prom_ms": 19,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 1301,
+          "prom_ms": 19.2,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 1332,
+          "prom_ms": 18.8,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 1309,
+          "prom_ms": 19.1,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 1321,
+          "prom_ms": 19,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 1324,
+          "prom_ms": 19,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 1314,
+          "prom_ms": 18.9,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 1302,
+          "prom_ms": 19.2,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 1288,
+          "prom_ms": 19.5,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 1285,
+          "prom_ms": 19.4,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 1216,
+          "prom_ms": 20.4,
+          "err": 0
+        }
+      ],
+      "grupo": "E-03"
+    },
+    {
+      "nombre": "E-03 Carga · registrar_consumo.php",
+      "concurrencia": 25,
+      "duracion_s": 15,
+      "peticiones": 14789,
+      "rps": 985.1,
+      "prom_ms": 25.4,
+      "p50_ms": 21.7,
+      "p90_ms": 33.8,
+      "p95_ms": 48.3,
+      "p99_ms": 96.4,
+      "max_ms": 354.1,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 14789
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 963,
+          "prom_ms": 26.5,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 989,
+          "prom_ms": 25.1,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 1001,
+          "prom_ms": 24.9,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 1009,
+          "prom_ms": 24.8,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 1022,
+          "prom_ms": 24.5,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 1011,
+          "prom_ms": 24.7,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 1014,
+          "prom_ms": 24.6,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 1011,
+          "prom_ms": 24.8,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 982,
+          "prom_ms": 25.4,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 934,
+          "prom_ms": 26.8,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 964,
+          "prom_ms": 25.8,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 969,
+          "prom_ms": 26.2,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 996,
+          "prom_ms": 24.7,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 1002,
+          "prom_ms": 25.2,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 922,
+          "prom_ms": 26.6,
+          "err": 0
+        }
+      ],
+      "grupo": "E-03"
+    },
+    {
+      "nombre": "E-03 Carga · recomendaciones.php",
+      "concurrencia": 25,
+      "duracion_s": 15,
+      "peticiones": 18882,
+      "rps": 1258.1,
+      "prom_ms": 19.9,
+      "p50_ms": 17.1,
+      "p90_ms": 25.6,
+      "p95_ms": 34.8,
+      "p99_ms": 78.4,
+      "max_ms": 384.3,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 18882
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 1267,
+          "prom_ms": 20,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 1255,
+          "prom_ms": 19.9,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 1279,
+          "prom_ms": 19.6,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 1293,
+          "prom_ms": 19.3,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 1270,
+          "prom_ms": 19.8,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 1286,
+          "prom_ms": 19.2,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 1266,
+          "prom_ms": 20,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 1190,
+          "prom_ms": 20.8,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 1237,
+          "prom_ms": 20.2,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 1206,
+          "prom_ms": 20.7,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 1259,
+          "prom_ms": 19.8,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 1284,
+          "prom_ms": 19.5,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 1277,
+          "prom_ms": 19.5,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 1265,
+          "prom_ms": 19.9,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 1248,
+          "prom_ms": 19.8,
+          "err": 0
+        }
+      ],
+      "grupo": "E-03"
+    },
+    {
+      "nombre": "E-04 Estrés · login POST (bcrypt)",
+      "concurrencia": 10,
+      "duracion_s": 15,
+      "peticiones": 2154,
+      "rps": 143.2,
+      "prom_ms": 69.7,
+      "p50_ms": 69,
+      "p90_ms": 72.9,
+      "p95_ms": 74.8,
+      "p99_ms": 82.2,
+      "max_ms": 222.3,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "302": 2154
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 148,
+          "prom_ms": 70.4,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 140,
+          "prom_ms": 70.1,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 139,
+          "prom_ms": 72.8,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 142,
+          "prom_ms": 69.8,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 145,
+          "prom_ms": 70.2,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 144,
+          "prom_ms": 69.4,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 146,
+          "prom_ms": 69,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 144,
+          "prom_ms": 69,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 146,
+          "prom_ms": 68.7,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 144,
+          "prom_ms": 69.1,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 143,
+          "prom_ms": 69.2,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 143,
+          "prom_ms": 68.8,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 150,
+          "prom_ms": 69.2,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 140,
+          "prom_ms": 71.1,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 140,
+          "prom_ms": 69.2,
+          "err": 0
+        }
+      ],
+      "grupo": "E-04",
+      "nota": "Cada iteración = GET login + POST login"
+    },
+    {
+      "nombre": "E-04 Estrés · login POST (bcrypt)",
+      "concurrencia": 25,
+      "duracion_s": 15.1,
+      "peticiones": 2576,
+      "rps": 170.6,
+      "prom_ms": 146.1,
+      "p50_ms": 126.2,
+      "p90_ms": 237.6,
+      "p95_ms": 277.7,
+      "p99_ms": 412,
+      "max_ms": 1263.2,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "302": 2576
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 184,
+          "prom_ms": 151.9,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 173,
+          "prom_ms": 147.7,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 159,
+          "prom_ms": 144.8,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 164,
+          "prom_ms": 156.6,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 171,
+          "prom_ms": 155.2,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 166,
+          "prom_ms": 140.1,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 178,
+          "prom_ms": 146.9,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 167,
+          "prom_ms": 141.1,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 179,
+          "prom_ms": 142.5,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 169,
+          "prom_ms": 141.8,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 183,
+          "prom_ms": 145,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 170,
+          "prom_ms": 145.6,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 178,
+          "prom_ms": 141,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 165,
+          "prom_ms": 147.9,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 170,
+          "prom_ms": 142.5,
+          "err": 0
+        }
+      ],
+      "grupo": "E-04",
+      "nota": "Cada iteración = GET login + POST login"
+    },
+    {
+      "nombre": "E-05 Concurrencia · transferencias simultáneas",
+      "grupo": "E-05",
+      "concurrencia": 150,
+      "peticiones": 150,
+      "duracion_s": 4.8,
+      "rps": 31,
+      "prom_ms": 4765.4,
+      "p50_ms": 4767.7,
+      "p95_ms": 4825.3,
+      "p99_ms": 4831.4,
+      "max_ms": 4831.8,
+      "codigos": {
+        "200": 149,
+        "422": 1
+      },
+      "errores": 0,
+      "error_pct": 0,
+      "integridad": {
+        "antes": {
+          "c1": 3000,
+          "c2": 2000,
+          "total": 5000
+        },
+        "despues": {
+          "c1": 550,
+          "c2": 4450,
+          "total": 5000
+        },
+        "movido_neto_c1_a_c2": 2450,
+        "consistente": true
+      }
+    },
+    {
+      "nombre": "E-06 Pico · peticiones simultáneas a login.php",
+      "grupo": "E-06",
+      "concurrencia": 300,
+      "peticiones": 300,
+      "duracion_s": 13.2,
+      "rps": 22.8,
+      "prom_ms": 2350,
+      "p50_ms": 152.2,
+      "p95_ms": 13147.4,
+      "p99_ms": 13155.3,
+      "max_ms": 13155.4,
+      "codigos": {
+        "200": 300
+      },
+      "errores": 0,
+      "error_pct": 0
+    },
+    {
+      "nombre": "E-07 Rampa · index.php",
+      "concurrencia": 75,
+      "duracion_s": 10.6,
+      "peticiones": 7201,
+      "rps": 681.3,
+      "prom_ms": 104.6,
+      "p50_ms": 100,
+      "p90_ms": 120.4,
+      "p95_ms": 133.9,
+      "p99_ms": 170.1,
+      "max_ms": 2407,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 7201
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 689,
+          "prom_ms": 118.1,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 688,
+          "prom_ms": 105.9,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 730,
+          "prom_ms": 101.7,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 709,
+          "prom_ms": 110.3,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 696,
+          "prom_ms": 104.7,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 750,
+          "prom_ms": 98.8,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 750,
+          "prom_ms": 100.2,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 762,
+          "prom_ms": 101.3,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 728,
+          "prom_ms": 103.2,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 699,
+          "prom_ms": 103.6,
+          "err": 0
+        }
+      ],
+      "grupo": "E-07"
+    },
+    {
+      "nombre": "E-07 Rampa · index.php",
+      "concurrencia": 100,
+      "duracion_s": 10.2,
+      "peticiones": 7323,
+      "rps": 715.1,
+      "prom_ms": 137.1,
+      "p50_ms": 132.6,
+      "p90_ms": 157.8,
+      "p95_ms": 174.7,
+      "p99_ms": 212.7,
+      "max_ms": 4476.5,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 7323
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 695,
+          "prom_ms": 162.7,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 727,
+          "prom_ms": 134.3,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 715,
+          "prom_ms": 136.7,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 744,
+          "prom_ms": 132.7,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 742,
+          "prom_ms": 134.3,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 758,
+          "prom_ms": 130.8,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 771,
+          "prom_ms": 129.6,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 737,
+          "prom_ms": 141.6,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 718,
+          "prom_ms": 135.5,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 716,
+          "prom_ms": 134.9,
+          "err": 0
+        }
+      ],
+      "grupo": "E-07"
+    },
+    {
+      "nombre": "E-07 Rampa · index.php",
+      "concurrencia": 150,
+      "duracion_s": 10.5,
+      "peticiones": 7045,
+      "rps": 671.3,
+      "prom_ms": 214.3,
+      "p50_ms": 210.3,
+      "p90_ms": 242.8,
+      "p95_ms": 255.5,
+      "p99_ms": 287.4,
+      "max_ms": 4612.1,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 7045
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 733,
+          "prom_ms": 233.9,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 678,
+          "prom_ms": 214.7,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 714,
+          "prom_ms": 206.2,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 750,
+          "prom_ms": 204.6,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 731,
+          "prom_ms": 209.5,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 720,
+          "prom_ms": 211.6,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 716,
+          "prom_ms": 205.3,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 686,
+          "prom_ms": 221.7,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 675,
+          "prom_ms": 220.6,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 642,
+          "prom_ms": 215.7,
+          "err": 0
+        }
+      ],
+      "grupo": "E-07"
+    },
+    {
+      "nombre": "E-07 Rampa · index.php",
+      "concurrencia": 200,
+      "duracion_s": 14.2,
+      "peticiones": 7342,
+      "rps": 516.9,
+      "prom_ms": 313.9,
+      "p50_ms": 166.7,
+      "p90_ms": 212.5,
+      "p95_ms": 265.2,
+      "p99_ms": 13068,
+      "max_ms": 13620.8,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 7342
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 756,
+          "prom_ms": 1596.1,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 761,
+          "prom_ms": 166.4,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 741,
+          "prom_ms": 164,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 749,
+          "prom_ms": 161.6,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 744,
+          "prom_ms": 163.2,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 726,
+          "prom_ms": 169.7,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 732,
+          "prom_ms": 165.9,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 753,
+          "prom_ms": 162.2,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 690,
+          "prom_ms": 181.4,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 690,
+          "prom_ms": 167.8,
+          "err": 0
+        }
+      ],
+      "grupo": "E-07"
+    },
+    {
+      "nombre": "E-08 Resistencia · uso mixto 60 s",
+      "concurrencia": 20,
+      "duracion_s": 60,
+      "peticiones": 53906,
+      "rps": 898.2,
+      "prom_ms": 22.3,
+      "p50_ms": 19.4,
+      "p90_ms": 31.8,
+      "p95_ms": 37,
+      "p99_ms": 54,
+      "max_ms": 2327.7,
+      "errores": 0,
+      "error_pct": 0,
+      "codigos": {
+        "200": 53906
+      },
+      "serie": [
+        {
+          "s": 0,
+          "rps": 960,
+          "prom_ms": 21.1,
+          "err": 0
+        },
+        {
+          "s": 1,
+          "rps": 954,
+          "prom_ms": 22.6,
+          "err": 0
+        },
+        {
+          "s": 2,
+          "rps": 855,
+          "prom_ms": 23,
+          "err": 0
+        },
+        {
+          "s": 3,
+          "rps": 862,
+          "prom_ms": 21.8,
+          "err": 0
+        },
+        {
+          "s": 4,
+          "rps": 920,
+          "prom_ms": 22.2,
+          "err": 0
+        },
+        {
+          "s": 5,
+          "rps": 946,
+          "prom_ms": 20.7,
+          "err": 0
+        },
+        {
+          "s": 6,
+          "rps": 905,
+          "prom_ms": 22.1,
+          "err": 0
+        },
+        {
+          "s": 7,
+          "rps": 936,
+          "prom_ms": 21.3,
+          "err": 0
+        },
+        {
+          "s": 8,
+          "rps": 837,
+          "prom_ms": 26.8,
+          "err": 0
+        },
+        {
+          "s": 9,
+          "rps": 860,
+          "prom_ms": 21.9,
+          "err": 0
+        },
+        {
+          "s": 10,
+          "rps": 914,
+          "prom_ms": 20.6,
+          "err": 0
+        },
+        {
+          "s": 11,
+          "rps": 937,
+          "prom_ms": 21.5,
+          "err": 0
+        },
+        {
+          "s": 12,
+          "rps": 972,
+          "prom_ms": 20.3,
+          "err": 0
+        },
+        {
+          "s": 13,
+          "rps": 890,
+          "prom_ms": 26.6,
+          "err": 0
+        },
+        {
+          "s": 14,
+          "rps": 839,
+          "prom_ms": 22.9,
+          "err": 0
+        },
+        {
+          "s": 15,
+          "rps": 823,
+          "prom_ms": 21.1,
+          "err": 0
+        },
+        {
+          "s": 16,
+          "rps": 914,
+          "prom_ms": 22.5,
+          "err": 0
+        },
+        {
+          "s": 17,
+          "rps": 873,
+          "prom_ms": 22.2,
+          "err": 0
+        },
+        {
+          "s": 18,
+          "rps": 934,
+          "prom_ms": 21.2,
+          "err": 0
+        },
+        {
+          "s": 19,
+          "rps": 905,
+          "prom_ms": 22.5,
+          "err": 0
+        },
+        {
+          "s": 20,
+          "rps": 902,
+          "prom_ms": 23.1,
+          "err": 0
+        },
+        {
+          "s": 21,
+          "rps": 896,
+          "prom_ms": 21.2,
+          "err": 0
+        },
+        {
+          "s": 22,
+          "rps": 958,
+          "prom_ms": 20.8,
+          "err": 0
+        },
+        {
+          "s": 23,
+          "rps": 885,
+          "prom_ms": 24.6,
+          "err": 0
+        },
+        {
+          "s": 24,
+          "rps": 842,
+          "prom_ms": 22.3,
+          "err": 0
+        },
+        {
+          "s": 25,
+          "rps": 911,
+          "prom_ms": 21.3,
+          "err": 0
+        },
+        {
+          "s": 26,
+          "rps": 931,
+          "prom_ms": 21.5,
+          "err": 0
+        },
+        {
+          "s": 27,
+          "rps": 912,
+          "prom_ms": 23.2,
+          "err": 0
+        },
+        {
+          "s": 28,
+          "rps": 865,
+          "prom_ms": 22.8,
+          "err": 0
+        },
+        {
+          "s": 29,
+          "rps": 849,
+          "prom_ms": 22.5,
+          "err": 0
+        },
+        {
+          "s": 30,
+          "rps": 931,
+          "prom_ms": 21.5,
+          "err": 0
+        },
+        {
+          "s": 31,
+          "rps": 950,
+          "prom_ms": 21.5,
+          "err": 0
+        },
+        {
+          "s": 32,
+          "rps": 904,
+          "prom_ms": 21.6,
+          "err": 0
+        },
+        {
+          "s": 33,
+          "rps": 941,
+          "prom_ms": 21.3,
+          "err": 0
+        },
+        {
+          "s": 34,
+          "rps": 951,
+          "prom_ms": 21.4,
+          "err": 0
+        },
+        {
+          "s": 35,
+          "rps": 906,
+          "prom_ms": 23.8,
+          "err": 0
+        },
+        {
+          "s": 36,
+          "rps": 903,
+          "prom_ms": 21.2,
+          "err": 0
+        },
+        {
+          "s": 37,
+          "rps": 897,
+          "prom_ms": 21.2,
+          "err": 0
+        },
+        {
+          "s": 38,
+          "rps": 951,
+          "prom_ms": 21,
+          "err": 0
+        },
+        {
+          "s": 39,
+          "rps": 961,
+          "prom_ms": 22.7,
+          "err": 0
+        },
+        {
+          "s": 40,
+          "rps": 885,
+          "prom_ms": 20.9,
+          "err": 0
+        },
+        {
+          "s": 41,
+          "rps": 949,
+          "prom_ms": 20.9,
+          "err": 0
+        },
+        {
+          "s": 42,
+          "rps": 882,
+          "prom_ms": 23.7,
+          "err": 0
+        },
+        {
+          "s": 43,
+          "rps": 812,
+          "prom_ms": 23.4,
+          "err": 0
+        },
+        {
+          "s": 44,
+          "rps": 903,
+          "prom_ms": 22.2,
+          "err": 0
+        },
+        {
+          "s": 45,
+          "rps": 845,
+          "prom_ms": 25.1,
+          "err": 0
+        },
+        {
+          "s": 46,
+          "rps": 847,
+          "prom_ms": 22.2,
+          "err": 0
+        },
+        {
+          "s": 47,
+          "rps": 903,
+          "prom_ms": 22.5,
+          "err": 0
+        },
+        {
+          "s": 48,
+          "rps": 895,
+          "prom_ms": 23.2,
+          "err": 0
+        },
+        {
+          "s": 49,
+          "rps": 869,
+          "prom_ms": 21.8,
+          "err": 0
+        },
+        {
+          "s": 50,
+          "rps": 905,
+          "prom_ms": 22,
+          "err": 0
+        },
+        {
+          "s": 51,
+          "rps": 903,
+          "prom_ms": 22.1,
+          "err": 0
+        },
+        {
+          "s": 52,
+          "rps": 883,
+          "prom_ms": 23.5,
+          "err": 0
+        },
+        {
+          "s": 53,
+          "rps": 890,
+          "prom_ms": 22.3,
+          "err": 0
+        },
+        {
+          "s": 54,
+          "rps": 849,
+          "prom_ms": 24,
+          "err": 0
+        },
+        {
+          "s": 55,
+          "rps": 883,
+          "prom_ms": 22.6,
+          "err": 0
+        },
+        {
+          "s": 56,
+          "rps": 853,
+          "prom_ms": 22.5,
+          "err": 0
+        },
+        {
+          "s": 57,
+          "rps": 896,
+          "prom_ms": 22.3,
+          "err": 0
+        },
+        {
+          "s": 58,
+          "rps": 878,
+          "prom_ms": 22.8,
+          "err": 0
+        },
+        {
+          "s": 59,
+          "rps": 894,
+          "prom_ms": 22.3,
+          "err": 0
+        }
+      ],
+      "grupo": "E-08"
+    }
+  ]
+}

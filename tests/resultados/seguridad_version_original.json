@@ -1,0 +1,373 @@
+{
+  "nombre": "Pruebas de seguridad",
+  "meta": {
+    "base": "http://127.0.0.1:8089"
+  },
+  "inicio": "2026-12-11T17:52:01.689Z",
+  "fin": "2026-12-11T17:52:05.901Z",
+  "total": 36,
+  "pasan": 25,
+  "fallan": 11,
+  "casos": [
+    {
+      "id": "S-01",
+      "modulo": "A03 Inyección",
+      "nombre": "Inyección SQL en el login para saltarse la contraseña",
+      "esperado": "Ningún payload inicia sesión",
+      "obtenido": "5 payloads rechazados",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 195
+    },
+    {
+      "id": "S-02",
+      "modulo": "A03 Inyección",
+      "nombre": "Inyección SQL ciega por tiempo (SLEEP) en el login",
+      "esperado": "La respuesta no se retrasa (< 2.5 s)",
+      "obtenido": "10 ms",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 20
+    },
+    {
+      "id": "S-03",
+      "modulo": "A03 Inyección",
+      "nombre": "Inyección SQL en el buscador de fugas (?q=)",
+      "esperado": "Sin errores SQL y sin devolver todos los registros",
+      "obtenido": "HTTP 200, 0 resultados, error SQL: false",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 15
+    },
+    {
+      "id": "S-04",
+      "modulo": "A03 Inyección",
+      "nombre": "Inyección SQL en parámetros numéricos y filtros",
+      "esperado": "Valores convertidos a entero o rechazados por lista blanca",
+      "obtenido": "consumo HTTP 200, recomendaciones HTTP 200, API HTTP 200",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 131
+    },
+    {
+      "id": "S-05",
+      "modulo": "A03 XSS",
+      "nombre": "XSS reflejado en el buscador (?q=)",
+      "esperado": "El payload se muestra escapado",
+      "obtenido": "Escapado (&lt;script&gt;)",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 30
+    },
+    {
+      "id": "S-06",
+      "modulo": "A03 XSS",
+      "nombre": "XSS reflejado en el aviso de cierre de sesión (?salio=)",
+      "esperado": "El payload se muestra escapado",
+      "obtenido": "Escapado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 21
+    },
+    {
+      "id": "S-07",
+      "modulo": "A03 XSS",
+      "nombre": "XSS almacenado en un reporte de fuga (ubicación y descripción)",
+      "esperado": "Se guarda como texto y se muestra escapado",
+      "obtenido": "Escapado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 114
+    },
+    {
+      "id": "S-08",
+      "modulo": "A03 XSS",
+      "nombre": "XSS almacenado en el nombre de un usuario",
+      "esperado": "Escapado en la tabla de usuarios",
+      "obtenido": "Escapado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 172
+    },
+    {
+      "id": "S-09",
+      "modulo": "A03 XSS",
+      "nombre": "XSS basado en DOM: nombre de cisterna insertado con innerHTML en transferir.js",
+      "esperado": "El script escapa el nombre antes de usar innerHTML",
+      "obtenido": "innerHTML con dataset.nombre sin escapar (un administrador podría inyectar HTML/JS que verían los docentes)",
+      "resultado": "FALLA",
+      "nota": "Revisión del código servido al navegador",
+      "ms": 4
+    },
+    {
+      "id": "S-10",
+      "modulo": "A01 Control de acceso",
+      "nombre": "Alumno llama directamente a la API de transferencias",
+      "esperado": "HTTP 403",
+      "obtenido": "HTTP 403",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 41
+    },
+    {
+      "id": "S-11",
+      "modulo": "A01 Control de acceso",
+      "nombre": "Alumno envía el formulario de crear usuario administrador",
+      "esperado": "No se crea el usuario",
+      "obtenido": "No se creó",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 151
+    },
+    {
+      "id": "S-12",
+      "modulo": "A01 Control de acceso",
+      "nombre": "Docente intenta volverse administrador (editar_usuario)",
+      "esperado": "Rechazado; sigue siendo Docente",
+      "obtenido": "Sigue como Docente",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 470
+    },
+    {
+      "id": "S-13",
+      "modulo": "A01 Control de acceso",
+      "nombre": "Docente descarga un respaldo de la base",
+      "esperado": "Bloqueado",
+      "obtenido": "Redirigido sin respaldo",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 88
+    },
+    {
+      "id": "S-14",
+      "modulo": "A01 Control de acceso",
+      "nombre": "Visitante sin sesión usa las APIs y formularios",
+      "esperado": "HTTP 401 en APIs; redirección a login en páginas",
+      "obtenido": "cambiar_cuenta 401, transferir 401, reportar_fuga 302",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 95
+    },
+    {
+      "id": "S-15",
+      "modulo": "A01 Control de acceso",
+      "nombre": "Manipulación del costo de un llenado (enviar costo=0)",
+      "esperado": "El servidor calcula el costo y descarta el valor enviado",
+      "obtenido": "$28.50",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 133
+    },
+    {
+      "id": "S-16",
+      "modulo": "A01 CSRF",
+      "nombre": "Petición sin token CSRF (transferencia)",
+      "esperado": "HTTP 403 con mensaje JSON y sin cambios",
+      "obtenido": "HTTP 500 · La página expiró. Recárgala e intenta de nuevo.",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 11
+    },
+    {
+      "id": "S-17",
+      "modulo": "A01 CSRF",
+      "nombre": "Token CSRF falsificado (crear usuario)",
+      "esperado": "No se crea el usuario",
+      "obtenido": "Rechazado",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 72
+    },
+    {
+      "id": "S-18",
+      "modulo": "A05 Configuración",
+      "nombre": "Acceso directo a database/gota_cero.sql",
+      "esperado": "Script SQL con hashes y datos: no debe ser accesible (403/404 o sin contenido)",
+      "obtenido": "HTTP 200 · CONTENIDO EXPUESTO",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 4
+    },
+    {
+      "id": "S-19",
+      "modulo": "A05 Configuración",
+      "nombre": "Acceso directo a respaldos/",
+      "esperado": "Listado de la carpeta de respaldos: no debe ser accesible (403/404 o sin contenido)",
+      "obtenido": "HTTP 403",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 3
+    },
+    {
+      "id": "S-20",
+      "modulo": "A05 Configuración",
+      "nombre": "Acceso directo a uploads/fugas/",
+      "esperado": "Listado de fotografías subidas: no debe ser accesible (403/404 o sin contenido)",
+      "obtenido": "HTTP 403",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 7
+    },
+    {
+      "id": "S-21",
+      "modulo": "A05 Configuración",
+      "nombre": "Acceso directo a includes/header.php",
+      "esperado": "Plantilla interna (puede mostrar errores y rutas): no debe ser accesible (403/404 o sin contenido)",
+      "obtenido": "HTTP 200 · CONTENIDO EXPUESTO",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 4
+    },
+    {
+      "id": "S-22",
+      "modulo": "A05 Configuración",
+      "nombre": "Acceso directo a config/db.php",
+      "esperado": "Archivo de configuración: no debe ser accesible (403/404 o sin contenido)",
+      "obtenido": "HTTP 200",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 3
+    },
+    {
+      "id": "S-23",
+      "modulo": "A05 Configuración",
+      "nombre": "Acceso directo a README.md",
+      "esperado": "Documentación interna con contraseñas demo: no debe ser accesible (403/404 o sin contenido)",
+      "obtenido": "HTTP 200 · CONTENIDO EXPUESTO",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 4
+    },
+    {
+      "id": "S-24",
+      "modulo": "A05 Configuración",
+      "nombre": "Encabezados de seguridad HTTP",
+      "esperado": "CSP, X-Frame-Options, X-Content-Type-Options y Referrer-Policy presentes",
+      "obtenido": "Faltan: content-security-policy, x-frame-options, x-content-type-options, referrer-policy",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 34
+    },
+    {
+      "id": "S-25",
+      "modulo": "A05 Configuración",
+      "nombre": "Exposición de la versión de PHP (X-Powered-By)",
+      "esperado": "El encabezado no aparece",
+      "obtenido": "PHP/8.3.36",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 31
+    },
+    {
+      "id": "S-26",
+      "modulo": "A05 Configuración",
+      "nombre": "Contraseñas de prueba visibles en la pantalla de login",
+      "esperado": "En producción no se muestran",
+      "obtenido": "Se muestran las 3 contraseñas",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 9
+    },
+    {
+      "id": "S-27",
+      "modulo": "A04 Carga de archivos",
+      "nombre": "Subir un script PHP como fotografía (shell.php, image/png)",
+      "esperado": "Rechazado",
+      "obtenido": "Rechazado por tipo real",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 77
+    },
+    {
+      "id": "S-28",
+      "modulo": "A04 Carga de archivos",
+      "nombre": "Imagen PNG válida con código PHP incrustado (políglota)",
+      "esperado": "Se guarda con nombre aleatorio .png y el código NO se ejecuta",
+      "obtenido": "uploads/fugas/20261211_360dad3239c8a345.png · ejecutado: false",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 98
+    },
+    {
+      "id": "S-29",
+      "modulo": "A07 Autenticación",
+      "nombre": "Fuerza bruta: 8 contraseñas erróneas y luego la correcta",
+      "esperado": "Bloqueo temporal tras 5 intentos (HTTP 429); ni la correcta entra durante el bloqueo",
+      "obtenido": "Códigos: 200,200,200,200,200,200,200,200 · con la correcta ENTRÓ",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 942
+    },
+    {
+      "id": "S-30",
+      "modulo": "A07 Autenticación",
+      "nombre": "Fijación de sesión: el atacante fija el ID de sesión antes del login",
+      "esperado": "El ID cambia al iniciar sesión",
+      "obtenido": "PHPSESSID: v0gpaadk… → eq4jp33v…",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 201
+    },
+    {
+      "id": "S-31",
+      "modulo": "A07 Autenticación",
+      "nombre": "Reutilizar la cookie de sesión después de cerrar sesión",
+      "esperado": "La cookie anterior ya no sirve",
+      "obtenido": "HTTP 302",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 157
+    },
+    {
+      "id": "S-32",
+      "modulo": "A07 Autenticación",
+      "nombre": "Banderas de la cookie de sesión",
+      "esperado": "HttpOnly y SameSite=Lax; Secure cuando llega por HTTPS",
+      "obtenido": "PHPSESSID=…; path=/; HttpOnly; SameSite=Lax",
+      "resultado": "FALLA",
+      "nota": "",
+      "ms": 9
+    },
+    {
+      "id": "S-33",
+      "modulo": "A02 Criptografía",
+      "nombre": "Almacenamiento de contraseñas",
+      "esperado": "Hash bcrypt ($2y$, costo ≥ 10); ninguna contraseña en texto plano en el respaldo",
+      "obtenido": "10 hashes bcrypt (costo 10), texto plano: false",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 55
+    },
+    {
+      "id": "S-34",
+      "modulo": "A01 Rutas",
+      "nombre": "Recorrido de directorios al descargar respaldos",
+      "esperado": "Rechazado",
+      "obtenido": "3 intentos rechazados",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 131
+    },
+    {
+      "id": "S-35",
+      "modulo": "A01 Redirecciones",
+      "nombre": "Redirección abierta en logout.php?ir=",
+      "esperado": "Siempre redirige dentro del sitio (login.php)",
+      "obtenido": "login.php?salio=1",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 9
+    },
+    {
+      "id": "S-36",
+      "modulo": "A09 Registro",
+      "nombre": "Las acciones sensibles quedan en la bitácora",
+      "esperado": "Aparecen inicios de sesión, creación de usuarios y respaldos",
+      "obtenido": "respaldo, logout, login, login, login, crear usuario",
+      "resultado": "PASA",
+      "nota": "",
+      "ms": 12
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Gota-Cero · Blueprint de Render
+# Render → New → Blueprint → elige este repositorio. Pedirá los valores marcados con sync: false.
+services:
+  - type: web
+    name: gota-cero
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health.php
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SHOW_DEMO_USERS        # "true" solo para la demostración en clase
+        value: "false"
+      - key: DB_HOST                # ej. mysql-gotacero-xxxx.aivencloud.com
+        sync: false
+      - key: DB_PORT                # ej. 12345
+        sync: false
+      - key: DB_NAME                # ej. defaultdb
+        sync: false
+      - key: DB_USER                # ej. avnadmin
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_SSL
+        value: "1"
+      - key: DB_SSL_CA_PEM          # contenido de ca.pem (opcional, recomendado)
+        sync: false
