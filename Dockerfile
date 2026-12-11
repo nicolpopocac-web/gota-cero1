@@ -14,12 +14,11 @@ COPY docker/apache.conf   /etc/apache2/sites-available/000-default.conf
 COPY docker/mpm_prefork.conf /etc/apache2/mods-available/mpm_prefork.conf
 COPY docker/entrypoint.sh /usr/local/bin/gota-entrypoint
 
-# Código de la aplicación
+# Código de la aplicación (solo la carpeta app/; la documentación no se publica)
 # (si assets/vendor/chart.umd.min.js no está en el repositorio, se descarga Chart.js 4.4.1 de jsDelivr)
-COPY . /var/www/html/
+COPY app/ /var/www/html/
 RUN sed -i 's/\r$//' /usr/local/bin/gota-entrypoint \
  && chmod +x /usr/local/bin/gota-entrypoint \
- && rm -rf /var/www/html/docker /var/www/html/docs /var/www/html/tests \
  && mkdir -p /var/www/html/uploads/fugas /var/www/html/respaldos /var/www/html/assets/vendor \
  && if [ ! -s /var/www/html/assets/vendor/chart.umd.min.js ]; then \
       curl -fsSL https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js \

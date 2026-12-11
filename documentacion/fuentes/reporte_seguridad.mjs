@@ -54,7 +54,7 @@ export default ({ seg, segOrig, segXampp }) => {
   <div class="kpi verde"><b>${seg.pasan}/${seg.total}</b><span>versión 2.0 (después)</span></div>
   <div class="kpi"><b>${HALLAZGOS.length}</b><span>hallazgos corregidos</span></div>
 </div>
-<p>Se evaluó Gota-Cero con 36 pruebas basadas en el OWASP Top 10 (2021), automatizadas en <code>tests/seguridad.mjs</code>, más una revisión del código fuente. La versión 1.0, preparada para XAMPP, resistió <b>${segOrig.pasan}</b> ataques. Sus bases eran sólidas: sentencias preparadas, escape de la salida, tokens CSRF, bcrypt y permisos en el servidor. Pero tenía fallas que serían graves al publicarla en internet.</p>
+<p>Se evaluó Gota-Cero con 36 pruebas basadas en el OWASP Top 10 (2021), automatizadas en <code>documentacion/pruebas/seguridad.mjs</code>, más una revisión del código fuente. La versión 1.0, preparada para XAMPP, resistió <b>${segOrig.pasan}</b> ataques. Sus bases eran sólidas: sentencias preparadas, escape de la salida, tokens CSRF, bcrypt y permisos en el servidor. Pero tenía fallas que serían graves al publicarla en internet.</p>
 <p>Se corrigieron <b>${porSev('Alta')} hallazgos de severidad alta</b>, ${porSev('Media')} media, ${porSev('Baja')} baja y ${porSev('Info')} informativo. La versión 2.0 resiste las <b>${seg.pasan}</b> pruebas con la configuración de Render.</p>
 <div class="aviso ok"><b>Resultado: apta para publicarse</b>Sin vulnerabilidades abiertas de severidad alta o media, con una condición: cambiar las contraseñas de las cuentas de ejemplo al publicar (Manual de instalación, paso 5).</div>
 
@@ -115,8 +115,8 @@ ${seg.casos.map(c => `<tr><td class="id">${c.id}</td><td><b>${esc(c.modulo)}</b>
 </tbody></table>
 
 <h2>8. Conclusión</h2>
-<p>Después de las correcciones, Gota-Cero 2.0 resiste las 36 pruebas en la configuración de producción y no tiene vulnerabilidades abiertas de severidad alta o media. Las mejoras más importantes para la publicación en internet fueron bloquear los archivos internos, limitar los intentos de inicio de sesión, ocultar las contraseñas de prueba y agregar los encabezados de seguridad. Se recomienda repetir esta suite contra la URL de Render después de cada cambio importante: <code>node tests/seguridad.mjs https://TU-SERVICIO.onrender.com</code>.</p>
-<p class="pie-doc">Evidencia: <code>tests/resultados/seguridad.json</code> (2.0 producción), <code>seguridad_version_original.json</code> (1.0) y <code>seguridad_modo_xampp.json</code> (2.0 local).</p>
+<p>Después de las correcciones, Gota-Cero 2.0 resiste las 36 pruebas en la configuración de producción y no tiene vulnerabilidades abiertas de severidad alta o media. Las mejoras más importantes para la publicación en internet fueron bloquear los archivos internos, limitar los intentos de inicio de sesión, ocultar las contraseñas de prueba y agregar los encabezados de seguridad. Se recomienda repetir esta suite contra la URL de Render después de cada cambio importante: <code>node documentacion/pruebas/seguridad.mjs https://TU-SERVICIO.onrender.com</code>.</p>
+<p class="pie-doc">Evidencia: <code>documentacion/pruebas/resultados/seguridad.json</code> (2.0 producción), <code>seguridad_version_original.json</code> (1.0) y <code>seguridad_modo_xampp.json</code> (2.0 local).</p>
 `;
   return documento({ titulo: 'Reporte de pruebas de seguridad', tipo: 'Reporte de pruebas', codigo: 'GC-PRU-03',
     sub: '36 pruebas basadas en OWASP Top 10: hallazgos, correcciones y comparación antes/después.', cuerpo });

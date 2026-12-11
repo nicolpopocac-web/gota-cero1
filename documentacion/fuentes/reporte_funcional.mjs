@@ -37,7 +37,7 @@ export default ({ fun, funOrig }) => {
 <tr><td><b>Versión probada</b></td><td>Gota-Cero 2.0 (con los cambios para Render)</td></tr>
 <tr><td><b>Servidor</b></td><td>Apache 2.4 + PHP 8.3.36 con la misma configuración que el contenedor de Render (<code>APP_ENV=production</code>, bloqueo de carpetas internas, PHP desactivado en uploads)</td></tr>
 <tr><td><b>Base de datos</b></td><td>MariaDB 10.11 aislada (puerto 3317), base <code>gota_cero_render</code> creada por la propia aplicación con los datos de ejemplo</td></tr>
-<tr><td><b>Herramienta</b></td><td><code>tests/funcionales.mjs</code> (Node.js 22): cliente HTTP con cookies propias que actúa como un navegador</td></tr>
+<tr><td><b>Herramienta</b></td><td><code>documentacion/pruebas/funcionales.mjs</code> (Node.js 22): cliente HTTP con cookies propias que actúa como un navegador</td></tr>
 <tr><td><b>Usuarios</b></td><td>admin@gotacero.mx, docente@gotacero.mx, alumno@gotacero.mx y usuarios creados durante la prueba</td></tr>
 </tbody></table>
 
@@ -47,7 +47,7 @@ export default ({ fun, funOrig }) => {
 <li><b>Particiones de equivalencia y valores límite:</b> lecturas mayores a la capacidad, fechas futuras e inválidas, textos en campos numéricos, cantidades negativas, desbordes de cisterna.</li>
 <li><b>Pruebas por rol:</b> las mismas acciones se intentan con un rol sin permiso, incluso escribiendo la URL o enviando el formulario directamente.</li>
 <li><b>Criterio de aceptación:</b> un caso pasa si el resultado obtenido coincide con el esperado y no hay efectos secundarios (por ejemplo, el nivel no cambia tras un rechazo).</li>
-<li><b>Repetible:</b> <code>node tests/funcionales.mjs URL</code>; los resultados quedan en <code>tests/resultados/funcionales.json</code>.</li>
+<li><b>Repetible:</b> <code>node documentacion/pruebas/funcionales.mjs URL</code>; los resultados quedan en <code>documentacion/pruebas/resultados/funcionales.json</code>.</li>
 </ul>
 
 <h2 class="nueva">5. Resultados por módulo</h2>
@@ -81,7 +81,7 @@ ${fallasOrig.map(c => `<tr><td class="id">${c.id}</td><td>${esc(c.nombre)}</td><
 
 <h2>8. Conclusión</h2>
 <p>Gota-Cero 2.0 cumple los requisitos funcionales probados. Las validaciones de consumo, llenados, lecturas y transferencias impiden niveles imposibles (negativos o mayores a la capacidad). Los permisos se aplican en el servidor para los tres tipos de usuario. Se recomienda volver a correr la suite contra la URL de Render después de cada despliegue, en una base de pruebas.</p>
-<p class="pie-doc">Evidencia: <code>tests/resultados/funcionales.json</code> (versión 2.0) y <code>tests/resultados/funcionales_version_original.json</code> (versión 1.0).</p>
+<p class="pie-doc">Evidencia: <code>documentacion/pruebas/resultados/funcionales.json</code> (versión 2.0) y <code>documentacion/pruebas/resultados/funcionales_version_original.json</code> (versión 1.0).</p>
 `;
   return documento({ titulo: 'Reporte de pruebas funcionales', tipo: 'Reporte de pruebas', codigo: 'GC-PRU-01',
     sub: `${fun.total} casos automatizados sobre los 16 requisitos funcionales y los tres tipos de usuario.`, cuerpo });

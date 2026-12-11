@@ -2,10 +2,10 @@
 .gitignore
 .env
 .env.*
-docs
-tests
-respaldos/*.sql
-uploads/fugas/*
-!uploads/fugas/.gitkeep
+documentacion
+app/respaldos/*.sql
+app/uploads/fugas/*
+!app/uploads/fugas/.gitkeep
 render.yaml
+README.md
 *.pdf

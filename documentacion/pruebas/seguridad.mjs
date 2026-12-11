@@ -1,5 +1,5 @@
 // Gota-Cero · Pruebas de seguridad (basadas en OWASP Top 10)
-// Uso:  node tests/seguridad.mjs http://localhost:8088 [salida.json]
+// Uso:  node documentacion/pruebas/seguridad.mjs http://localhost:8088 [salida.json]
 // "PASA" significa que la aplicación resistió el ataque.
 import { Cliente, Reporte, USUARIOS, PNG_1PX } from './lib.mjs';
 

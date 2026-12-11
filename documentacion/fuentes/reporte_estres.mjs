@@ -65,7 +65,7 @@ export default ({ est, previo }) => {
 <tr><td><b>Equipo de prueba</b></td><td>${esc(est.equipo.cpu)} · ${est.equipo.nucleos} núcleos · ${est.equipo.ram_gb} GB RAM · Windows 11. Generador de carga, servidor y base en el mismo equipo.</td></tr>
 <tr><td><b>Servidor</b></td><td>Apache 2.4 (mpm_winnt, 250 hilos) + PHP 8.3.36 · <code>KeepAliveTimeout 5</code> · conexiones persistentes a MySQL</td></tr>
 <tr><td><b>Base de datos</b></td><td>MariaDB 10.11 aislada, con los datos de ejemplo (152 consumos, 75 días de historial)</td></tr>
-<tr><td><b>Herramienta</b></td><td><code>tests/estres.mjs</code> (Node.js ${esc(est.equipo.node)}): usuarios virtuales con su propia sesión (PHP bloquea la sesión durante cada petición, por eso no se comparte)</td></tr>
+<tr><td><b>Herramienta</b></td><td><code>documentacion/pruebas/estres.mjs</code> (Node.js ${esc(est.equipo.node)}): usuarios virtuales con su propia sesión (PHP bloquea la sesión durante cada petición, por eso no se comparte)</td></tr>
 <tr><td><b>Métricas</b></td><td>req/s (rendimiento); p50/p95/p99 (el 50/95/99 % de las respuestas tardó menos que ese valor); errores (respuestas que no son 2xx/3xx o fallas de conexión)</td></tr>
 </tbody></table>
 <div class="aviso ojo"><b>Cómo leer estos números</b>El equipo de prueba es mucho más potente que un servicio gratuito de Render (0.1 CPU y 512 MB de memoria, con la base de datos en otro proveedor y cerca de 1–5 ms más de red por consulta). En Render el rendimiento absoluto será una fracción del medido aquí. Lo valioso de esta prueba es encontrar cuellos de botella, verificar la integridad bajo concurrencia y comparar configuraciones. La sección 8 explica cómo repetirla contra Render.</div>
@@ -135,12 +135,12 @@ ${R.map(r => `<tr><td>${esc(r.nombre)}</td><td class="num">${r.concurrencia}</td
 </tbody></table>
 
 <h2>8. Cómo repetir la prueba contra Render</h2>
-<pre><code>node tests/estres.mjs https://TU-SERVICIO.onrender.com tests/resultados/estres-render.json 0.1</code></pre>
+<pre><code>node documentacion/pruebas/estres.mjs https://TU-SERVICIO.onrender.com documentacion/pruebas/resultados/estres-render.json 0.1</code></pre>
 <p>El tercer parámetro (0.1) reduce la concurrencia al 10 % para no saturar el plan gratuito. Antes de correrla, abre la aplicación una vez para despertarla, y hazlo contra una base de pruebas: el escenario E-05 cambia los niveles de las cisternas.</p>
 
 <h2>9. Conclusión</h2>
 <p>Con la configuración final, Gota-Cero respondió ${fmt(totalPet)} peticiones sin errores, se mantuvo estable con uso sostenido y conservó la integridad de los datos bajo transferencias simultáneas. Los dos cuellos de botella encontrados (conexión nueva a MySQL en cada petición y conexiones inactivas que retenían a Apache) se corrigieron en la aplicación y en la configuración del contenedor de Render.</p>
-<p class="pie-doc">Evidencia: <code>tests/resultados/estres.json</code> (configuración final) y <code>tests/resultados/estres_previo_keepalive15.json</code> (antes de corregir H-02).</p>
+<p class="pie-doc">Evidencia: <code>documentacion/pruebas/resultados/estres.json</code> (configuración final) y <code>documentacion/pruebas/resultados/estres_previo_keepalive15.json</code> (antes de corregir H-02).</p>
 `;
   return documento({ titulo: 'Reporte de pruebas de estrés', tipo: 'Reporte de pruebas', codigo: 'GC-PRU-02',
     sub: 'Carga, picos, concurrencia y resistencia: rendimiento, límites e integridad de los datos.', cuerpo });

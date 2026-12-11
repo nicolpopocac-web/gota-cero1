@@ -1,6 +1,6 @@
 .env
-respaldos/*.sql
-uploads/fugas/*
-!uploads/fugas/.gitkeep
-# HTML intermedio que genera docs/herramientas/generar.mjs
-docs/fuentes/*.html
+app/respaldos/*.sql
+app/uploads/fugas/*
+!app/uploads/fugas/.gitkeep
+# HTML intermedio que genera documentacion/herramientas/generar.mjs
+documentacion/fuentes/*.html

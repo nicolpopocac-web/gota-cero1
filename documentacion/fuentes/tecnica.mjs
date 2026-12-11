@@ -112,10 +112,11 @@ const cuerpo = `
 <tr><td>Contenedor</td><td>Docker (imagen <code>php:8.3-apache</code>)</td><td>—</td><td>Despliegue en Render</td></tr>
 <tr><td>Hospedaje</td><td>Render (Web Service) + MySQL en la nube (Aiven)</td><td>—</td><td>Producción</td></tr>
 <tr><td>Local</td><td>XAMPP</td><td>8.x</td><td>Desarrollo y demostración</td></tr>
-<tr><td>Pruebas</td><td>Node.js (scripts propios en <code>tests/</code>)</td><td>18 o superior</td><td>Funcionales, estrés y seguridad</td></tr>
+<tr><td>Pruebas</td><td>Node.js (scripts propios en <code>documentacion/pruebas/</code>)</td><td>18 o superior</td><td>Funcionales, estrés y seguridad</td></tr>
 </tbody></table>
 
 <h2 class="nueva">5. Estructura del código</h2>
+<p>El proyecto tiene dos carpetas principales: <code>app/</code>, con todo lo que hace funcionar el sistema (es lo único que se copia a XAMPP o al contenedor de Render), y <code>documentacion/</code>, con los PDF, sus fuentes y las pruebas. Las rutas de la tabla son relativas a <code>app/</code> salvo las marcadas.</p>
 <table class="peq"><thead><tr><th style="width:52mm">Archivo / carpeta</th><th>Responsabilidad</th></tr></thead><tbody>
 <tr><td><code>index.php</code></td><td>Cuadro de mando: cisternas animadas, transferencias, KPIs, consumo por persona, tomas, gráficas, fugas, alertas y anillos de indicadores.</td></tr>
 <tr><td><code>login.php</code> · <code>logout.php</code></td><td>Inicio y cierre de sesión, cuentas recordadas en el equipo, límite de intentos.</td></tr>
@@ -135,10 +136,10 @@ const cuerpo = `
 <tr><td><code>assets/</code></td><td>CSS, JavaScript (app, dashboard, consumo, fugas, transferir), Chart.js e imágenes.</td></tr>
 <tr><td><code>database/gota_cero.sql</code></td><td>Estructura de las 14 tablas y datos de ejemplo (75 días de historial).</td></tr>
 <tr><td><code>uploads/fugas/</code> · <code>respaldos/</code></td><td>Fotografías subidas y respaldos; protegidas con <code>.htaccess</code>.</td></tr>
-<tr><td><code>Dockerfile</code> · <code>docker/</code> · <code>render.yaml</code></td><td>Imagen del contenedor, configuración de Apache/PHP, arranque y blueprint de Render.</td></tr>
+<tr><td><code>Dockerfile</code> · <code>docker/</code> · <code>render.yaml</code></td><td>(En la raíz, fuera de <code>app/</code>.) Imagen del contenedor, configuración de Apache/PHP, arranque y blueprint de Render.</td></tr>
 <tr><td><code>.htaccess</code></td><td>Bloquea por web <code>database/</code>, <code>config/</code>, <code>includes/</code>, <code>.sql</code>, <code>.md</code> y archivos ocultos.</td></tr>
-<tr><td><code>tests/</code></td><td>Pruebas automatizadas (funcionales, estrés, seguridad) y resultados JSON.</td></tr>
-<tr><td><code>docs/</code></td><td>Estos documentos, sus fuentes y las herramientas para regenerarlos.</td></tr>
+<tr><td><code>documentacion/pruebas/</code></td><td>(Fuera de <code>app/</code>.) Pruebas automatizadas (funcionales, estrés, seguridad) y resultados JSON.</td></tr>
+<tr><td><code>documentacion/</code></td><td>(Fuera de <code>app/</code>.) Estos documentos en PDF, sus fuentes, capturas y las herramientas para regenerarlos.</td></tr>
 </tbody></table>
 
 <h2 class="nueva">6. Modelo de datos</h2>
@@ -263,11 +264,11 @@ const cuerpo = `
 
 <h2>14. Pruebas</h2>
 <table><thead><tr><th>Suite</th><th>Archivo</th><th>Casos</th><th>Resultado</th></tr></thead><tbody>
-<tr><td>Funcionales</td><td><code>tests/funcionales.mjs</code></td><td>70</td><td>70 pasan</td></tr>
-<tr><td>Seguridad</td><td><code>tests/seguridad.mjs</code></td><td>36</td><td>36 pasan (la versión anterior pasaba 25)</td></tr>
-<tr><td>Estrés</td><td><code>tests/estres.mjs</code></td><td>8 escenarios</td><td>Ver reporte</td></tr>
+<tr><td>Funcionales</td><td><code>documentacion/pruebas/funcionales.mjs</code></td><td>70</td><td>70 pasan</td></tr>
+<tr><td>Seguridad</td><td><code>documentacion/pruebas/seguridad.mjs</code></td><td>36</td><td>36 pasan (la versión anterior pasaba 25)</td></tr>
+<tr><td>Estrés</td><td><code>documentacion/pruebas/estres.mjs</code></td><td>8 escenarios</td><td>Ver reporte</td></tr>
 </tbody></table>
-<p>Se ejecutan con Node.js 18 o superior contra cualquier URL, por ejemplo <code>node tests/funcionales.mjs https://gota-cero.onrender.com</code>. Las pruebas crean datos (usuarios <code>qa.*</code>, fugas de prueba), por lo que conviene correrlas en una base de pruebas.</p>
+<p>Se ejecutan con Node.js 18 o superior contra cualquier URL, por ejemplo <code>node documentacion/pruebas/funcionales.mjs https://gota-cero.onrender.com</code>. Las pruebas crean datos (usuarios <code>qa.*</code>, fugas de prueba), por lo que conviene correrlas en una base de pruebas.</p>
 
 <h2>15. Mantenimiento, limitaciones y mejoras</h2>
 <h4>Tareas de mantenimiento</h4>

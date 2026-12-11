@@ -19,16 +19,19 @@ const cuerpo = `
 </tbody></table>
 <p>La carpeta del proyecto contiene:</p>
 <pre><code>gota-cero/
-├── index.php, login.php, registrar_consumo.php, reportar_fuga.php, recomendaciones.php, administracion.php …
-├── api/            config/          includes/        assets/          database/gota_cero.sql
-├── uploads/fugas/  respaldos/       health.php       .htaccess
-├── Dockerfile      docker/          render.yaml      .env.example     .dockerignore
-├── tests/          (pruebas automatizadas)
-└── docs/           (estos documentos)</code></pre>
+├── app/                (la aplicación: todo lo que hace funcionar el sistema)
+│   ├── index.php, login.php, registrar_consumo.php, reportar_fuga.php, recomendaciones.php …
+│   ├── api/   config/   includes/   assets/   database/gota_cero.sql
+│   └── uploads/fugas/   respaldos/   health.php   .htaccess
+├── documentacion/      (los 6 PDF)
+│   ├── capturas/   fuentes/   herramientas/
+│   └── pruebas/        (pruebas automatizadas y sus resultados)
+├── Dockerfile   docker/   render.yaml   (publicación en Render; deben quedar en la raíz)
+└── README.md   .env.example   .gitignore   .dockerignore</code></pre>
 
 <h2 class="nueva">2. Instalación local con XAMPP</h2>
 ${paso(1, 'Descarga e instala XAMPP desde <b>apachefriends.org</b> (versión con PHP 8). Acepta las opciones por defecto; queda en <code>C:\\xampp</code>.')}
-${paso(2, 'Copia la carpeta <code>gota-cero</code> completa a <code>C:\\xampp\\htdocs\\</code>. Debe quedar <code>C:\\xampp\\htdocs\\gota-cero\\index.php</code>.')}
+${paso(2, 'Copia la carpeta <code>app</code> (dentro de <code>gota-cero</code>) a <code>C:\\xampp\\htdocs\\</code> y cámbiale el nombre a <code>gota-cero</code>. Debe quedar <code>C:\\xampp\\htdocs\\gota-cero\\index.php</code>.')}
 ${paso(3, 'Abre el <b>XAMPP Control Panel</b> y presiona <b>Start</b> en <b>Apache</b> y en <b>MySQL</b>. Ambos deben ponerse en verde.')}
 ${paso(4, 'En el navegador abre <code>http://localhost/gota-cero/</code>. La primera vez la aplicación crea sola la base <code>gota_cero</code> con 14 tablas y datos de ejemplo (tarda unos segundos).')}
 ${paso(5, 'Entra con alguna de las cuentas de prueba. En modo local se muestran en el recuadro <i>Usuarios de prueba</i> de la pantalla de inicio de sesión.')}
@@ -37,7 +40,7 @@ ${paso(5, 'Entra con alguna de las cuentas de prueba. En modo local se muestran 
 <tr><td>Docente</td><td>docente@gotacero.mx</td><td>Docente2026!</td></tr>
 <tr><td>Alumno</td><td>alumno@gotacero.mx</td><td>Alumno2026!</td></tr>
 </tbody></table>
-<div class="aviso"><b>Importar la base a mano (opcional)</b>Si prefieres crearla tú: abre <code>http://localhost/phpmyadmin</code> → pestaña <b>Importar</b> → elige <code>gota-cero/database/gota_cero.sql</code> → <b>Continuar</b>. Ojo: ese archivo borra y vuelve a crear la base <code>gota_cero</code>.</div>
+<div class="aviso"><b>Importar la base a mano (opcional)</b>Si prefieres crearla tú: abre <code>http://localhost/phpmyadmin</code> → pestaña <b>Importar</b> → elige <code>gota-cero/app/database/gota_cero.sql</code> → <b>Continuar</b>. Ojo: ese archivo borra y vuelve a crear la base <code>gota_cero</code>.</div>
 <div class="aviso ojo"><b>¿MySQL usa otro puerto o tiene contraseña?</b>Cambia <code>DB_PORT</code> o <code>DB_PASS</code> en <code>config/db.php</code>, o define las variables de entorno equivalentes. Si la página dice «MySQL no está encendido», revisa el paso 3.</div>
 
 <h2 class="nueva">3. Publicación en Render: panorama</h2>
@@ -70,7 +73,7 @@ ${paso(2, '<b>File → Add local repository</b> → elige la carpeta <code>gota-
 ${paso(3, 'Escribe un resumen como «Versión para Render» y presiona <b>Commit to main</b>. Después presiona <b>Publish repository</b>. Puedes dejarlo <b>privado</b>.')}
 <h4>Opción B · Desde la página de GitHub</h4>
 ${paso(1, 'En github.com presiona <b>New repository</b>, nombre <code>gota-cero</code>, privado, <b>sin</b> README. Crea el repositorio.')}
-${paso(2, 'Presiona <b>uploading an existing file</b> y arrastra <b>el contenido</b> de la carpeta <code>gota-cero</code> (no la carpeta misma). Verifica que suban <code>Dockerfile</code>, <code>render.yaml</code>, la carpeta <code>docker/</code> y los archivos <code>.htaccess</code>. Presiona <b>Commit changes</b>.')}
+${paso(2, 'Presiona <b>uploading an existing file</b> y arrastra <b>el contenido</b> de la carpeta <code>gota-cero</code> (no la carpeta misma). Verifica que suban las carpetas <code>app/</code>, <code>docker/</code> y <code>documentacion/</code>, y en la raíz <code>Dockerfile</code> y <code>render.yaml</code>. Presiona <b>Commit changes</b>.')}
 <div class="aviso mal"><b>Nunca subas contraseñas</b>No pongas la contraseña de Aiven en ningún archivo del repositorio. Se escribe solo en Render (paso 3). El archivo <code>.env.example</code> es solo una guía con valores de ejemplo.</div>
 
 <h2>6. Paso 3 · Crear el servicio en Render</h2>
@@ -128,15 +131,15 @@ ${paso(3, 'Render detecta el cambio y redespliega solo (<code>autoDeploy: true</
 
 <h2>12. Ejecutar las pruebas automatizadas</h2>
 <p>Requieren Node.js 18+. Desde la carpeta del proyecto:</p>
-<pre><code>node tests/funcionales.mjs http://localhost/gota-cero
-node tests/seguridad.mjs  http://localhost/gota-cero
-node tests/estres.mjs     http://localhost/gota-cero
+<pre><code>node documentacion/pruebas/funcionales.mjs http://localhost/gota-cero
+node documentacion/pruebas/seguridad.mjs  http://localhost/gota-cero
+node documentacion/pruebas/estres.mjs     http://localhost/gota-cero
 
 # Contra Render (en el estrés usa un factor bajo para no saturar el plan gratuito)
-node tests/funcionales.mjs https://TU-SERVICIO.onrender.com
-node tests/estres.mjs     https://TU-SERVICIO.onrender.com tests/resultados/estres-render.json 0.1</code></pre>
-<p>Los resultados quedan en <code>tests/resultados/*.json</code>. Las pruebas crean usuarios y fugas de prueba; úsalas en una base de pruebas o restaura un respaldo después. La prueba de fuerza bruta bloquea 15 minutos solo la cuenta que crea para sí misma.</p>
-<p>Para regenerar estos PDF: <code>node docs/herramientas/generar.mjs</code> (requiere Microsoft Edge o Google Chrome).</p>
+node documentacion/pruebas/funcionales.mjs https://TU-SERVICIO.onrender.com
+node documentacion/pruebas/estres.mjs     https://TU-SERVICIO.onrender.com documentacion/pruebas/resultados/estres-render.json 0.1</code></pre>
+<p>Los resultados quedan en <code>documentacion/pruebas/resultados/*.json</code>. Las pruebas crean usuarios y fugas de prueba; úsalas en una base de pruebas o restaura un respaldo después. La prueba de fuerza bruta bloquea 15 minutos solo la cuenta que crea para sí misma.</p>
+<p>Para regenerar estos PDF: <code>node documentacion/herramientas/generar.mjs</code> (requiere Microsoft Edge o Google Chrome).</p>
 
 <h2 class="nueva">13. Solución de problemas</h2>
 <table class="peq"><thead><tr><th style="width:55mm">Síntoma</th><th>Causa probable y solución</th></tr></thead><tbody>
@@ -157,7 +160,7 @@ node tests/estres.mjs     https://TU-SERVICIO.onrender.com tests/resultados/estr
 <h2>14. Lista de verificación final</h2>
 <table><thead><tr><th style="width:8mm"></th><th>Tarea</th></tr></thead><tbody>
 <tr><td>☐</td><td>Servicio MySQL creado en Aiven y en estado Running</td></tr>
-<tr><td>☐</td><td>Repositorio en GitHub con Dockerfile, docker/, render.yaml y .htaccess</td></tr>
+<tr><td>☐</td><td>Repositorio en GitHub con app/, docker/, Dockerfile y render.yaml</td></tr>
 <tr><td>☐</td><td>Servicio de Render en estado Live y <code>/health.php</code> responde ok</td></tr>
 <tr><td>☐</td><td>Inicio de sesión probado con las tres cuentas</td></tr>
 <tr><td>☐</td><td><code>/database/gota_cero.sql</code> devuelve 403</td></tr>

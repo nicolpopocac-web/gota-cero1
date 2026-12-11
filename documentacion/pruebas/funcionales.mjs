@@ -1,6 +1,6 @@
 // Gota-Cero · Pruebas funcionales (caja negra, por HTTP)
-// Uso:  node tests/funcionales.mjs http://localhost:8088
-//       node tests/funcionales.mjs https://gota-cero.onrender.com
+// Uso:  node documentacion/pruebas/funcionales.mjs http://localhost:8088
+//       node documentacion/pruebas/funcionales.mjs https://gota-cero.onrender.com
 import { Cliente, Reporte, USUARIOS, PNG_1PX } from './lib.mjs';
 
 const BASE = process.argv[2] || 'http://localhost/gota-cero';

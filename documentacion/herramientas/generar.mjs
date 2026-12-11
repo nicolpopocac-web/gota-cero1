@@ -1,14 +1,14 @@
-// Gota-Cero · Genera los seis documentos PDF a partir de docs/fuentes y tests/resultados
-// Uso: node docs/herramientas/generar.mjs            (requiere Microsoft Edge o Google Chrome)
+// Gota-Cero · Genera los seis documentos PDF a partir de documentacion/fuentes y documentacion/pruebas/resultados
+// Uso: node documentacion/herramientas/generar.mjs            (requiere Microsoft Edge o Google Chrome)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { abrirNavegador } from './cdp.mjs';
 import { EQUIPO, VERSION, FECHA } from '../fuentes/comun.mjs';
 
-const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const FUENTES = join(RAIZ, 'docs', 'fuentes');
-const json = n => JSON.parse(readFileSync(join(RAIZ, 'tests', 'resultados', n), 'utf8'));
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');   // carpeta documentacion/
+const FUENTES = join(RAIZ, 'fuentes');
+const json = n => JSON.parse(readFileSync(join(RAIZ, 'pruebas', 'resultados', n), 'utf8'));
 const datos = {
   fun: json('funcionales.json'), funOrig: json('funcionales_version_original.json'),
   seg: json('seguridad.json'), segOrig: json('seguridad_version_original.json'), segXampp: json('seguridad_modo_xampp.json'),
@@ -44,7 +44,7 @@ try {
     writeFileSync(archivoHtml, html);
     await nav.ir(pathToFileURL(archivoHtml).href, 300);
     await nav.js('document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete || new Promise(r => { i.onload = i.onerror = r; }))))');
-    await nav.pdf(join(RAIZ, 'docs', salida + '.pdf'));
+    await nav.pdf(join(RAIZ, salida + '.pdf'));
     console.log('✔', salida + '.pdf');
   }
 } finally { await nav.cerrar(); }

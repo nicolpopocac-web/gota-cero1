@@ -1,5 +1,5 @@
 // Gota-Cero · Pruebas de carga y estrés (Node 18+, sin dependencias)
-// Uso:  node tests/estres.mjs http://localhost:8088 [salida.json] [factor]
+// Uso:  node documentacion/pruebas/estres.mjs http://localhost:8088 [salida.json] [factor]
 //   factor (opcional, 0.1–1): reduce la concurrencia, útil contra el plan gratuito de Render.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';

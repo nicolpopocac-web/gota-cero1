@@ -2,11 +2,18 @@
 
 Aplicación web en **PHP + MySQL (XAMPP)**.
 
+## Carpetas
+| Carpeta | Contenido |
+|---|---|
+| `app/` | La aplicación: páginas PHP, API, estilos, JavaScript, configuración y script de la base de datos |
+| `documentacion/` | Los 6 PDF (técnica, instalación, usuario y reportes de pruebas), capturas, fuentes y pruebas automatizadas (`pruebas/`) |
+| `docker/`, `Dockerfile`, `render.yaml` | Publicación en Render (Render exige que estén en la raíz) |
+
 ## Cómo abrirla
-1. Copia la carpeta `gota-cero` a `C:\xampp\htdocs\`.
+1. Copia la carpeta `app` a `C:\xampp\htdocs\` y cámbiale el nombre a `gota-cero`.
 2. En el XAMPP Control Panel presiona **Start** en **Apache** y **MySQL**.
 3. Abre `http://localhost/gota-cero/`. La primera vez se crea sola la base de datos `gota_cero`
-   (también puedes importarla a mano con phpMyAdmin: `database/gota_cero.sql`).
+   (también puedes importarla a mano con phpMyAdmin: `app/database/gota_cero.sql`).
 
 ## 3 tipos de usuario
 
@@ -53,8 +60,8 @@ En **Administración → Usuarios** se ve la contraseña guardada (por ejemplo `
 `mantenimiento`, `recomendacion`, `meta`, `configuracion`, `bitacora`, `intento_login`.
 
 ## Publicar en internet (Render)
-El proyecto incluye `Dockerfile`, `docker/`, `render.yaml` y `health.php`. Resumen (detalle en
-`docs/02_Manual_de_instalacion.pdf`):
+El proyecto incluye `Dockerfile`, `docker/`, `render.yaml` y `app/health.php`. El contenedor publica solo
+la carpeta `app/`. Resumen (detalle en `documentacion/02_Manual_de_instalacion.pdf`):
 1. Crea una base MySQL gratuita en Aiven y copia host, puerto, usuario, contraseña y certificado CA.
 2. Sube esta carpeta a un repositorio de GitHub (sin contraseñas).
 3. En Render: **New → Blueprint** → elige el repositorio y llena `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`,
@@ -62,7 +69,7 @@ El proyecto incluye `Dockerfile`, `docker/`, `render.yaml` y `health.php`. Resum
 4. Cambia las contraseñas de las cuentas de ejemplo antes de compartir la dirección.
 
 ## Documentación y pruebas
-- `docs/`: documentación técnica, manuales de instalación y de usuario, y reportes de pruebas (PDF).
-  Se regeneran con `node docs/herramientas/generar.mjs`.
-- `tests/`: pruebas funcionales (70), de seguridad (36) y de estrés (8 escenarios), con Node.js 18+:
-  `node tests/funcionales.mjs http://localhost/gota-cero`.
+- `documentacion/`: documentación técnica, manuales de instalación y de usuario, y reportes de pruebas (PDF).
+  Se regeneran con `node documentacion/herramientas/generar.mjs`.
+- `documentacion/pruebas/`: pruebas funcionales (70), de seguridad (36) y de estrés (8 escenarios), con Node.js 18+:
+  `node documentacion/pruebas/funcionales.mjs http://localhost/gota-cero`.

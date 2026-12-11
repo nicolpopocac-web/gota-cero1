@@ -1,11 +1,11 @@
 // Gota-Cero · Capturas de pantalla para el manual de usuario
-// Uso: node docs/herramientas/capturas.mjs http://localhost:8088 docs/capturas
+// Uso: node documentacion/herramientas/capturas.mjs http://localhost:8088 documentacion/capturas
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { abrirNavegador } from './cdp.mjs';
 
 const BASE = (process.argv[2] || 'http://localhost/gota-cero').replace(/\/$/, '');
-const DIR = resolve(process.argv[3] || 'docs/capturas');
+const DIR = resolve(process.argv[3] || 'documentacion/capturas');
 mkdirSync(DIR, { recursive: true });
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 const nav = await abrirNavegador();
